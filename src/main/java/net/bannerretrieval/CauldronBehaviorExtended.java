@@ -3,6 +3,7 @@ package net.bannerretrieval;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -37,12 +38,12 @@ public interface CauldronBehaviorExtended {
         } else if (player.getInventory().add(shieldItemStack)) {
             player.inventoryMenu.sendAllDataToRemote();
         } else {
-            player.drop(shieldItemStack, false);
+            player.drop(shieldItemStack, false, Prediction.SERVER_ONLY);
         }
         if (player.getInventory().add(bannerItemStack)) {
             player.inventoryMenu.sendAllDataToRemote();
         } else {
-            player.drop(bannerItemStack, false);
+            player.drop(bannerItemStack, false, Prediction.SERVER_ONLY);
         }
 
         player.awardStat(Stats.USE_CAULDRON);
