@@ -27,7 +27,7 @@ public interface CauldronBehaviorExtended {
         shieldItemStack.remove(DataComponents.BASE_COLOR);
         shieldItemStack.set(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
 
-        ItemStack bannerItemStack = new ItemStack(bannerItemFromColor(bannerColor));
+        ItemStack bannerItemStack = new ItemStack(Items.BANNER.pick(bannerColor));
 
         bannerItemStack.set(DataComponents.BANNER_PATTERNS, bannerPatternsComponent);
 
@@ -49,58 +49,4 @@ public interface CauldronBehaviorExtended {
         LayeredCauldronBlock.lowerFillLevel(state, world, pos);
         return InteractionResult.SUCCESS;
     };
-
-    private static Item bannerItemFromColor(DyeColor color) {
-        switch (color) {
-            case RED -> {
-                return Items.RED_BANNER;
-            }
-            case ORANGE -> {
-                return Items.ORANGE_BANNER;
-            }
-            case YELLOW -> {
-                return Items.YELLOW_BANNER;
-            }
-            case LIME -> {
-                return Items.LIME_BANNER;
-            }
-            case GREEN -> {
-                return Items.GREEN_BANNER;
-            }
-            case CYAN -> {
-                return Items.CYAN_BANNER;
-            }
-            case LIGHT_BLUE -> {
-                return Items.LIGHT_BLUE_BANNER;
-            }
-            case BLUE -> {
-               return Items.BLUE_BANNER;
-            }
-            case MAGENTA -> {
-                return Items.MAGENTA_BANNER;
-            }
-            case PURPLE -> {
-                return Items.PURPLE_BANNER;
-            }
-            case PINK -> {
-                return Items.PINK_BANNER;
-            }
-            case BROWN -> {
-                return Items.BROWN_BANNER;
-            }
-            case WHITE -> {
-                return Items.WHITE_BANNER;
-            }
-            case LIGHT_GRAY -> {
-                return Items.LIGHT_GRAY_BANNER;
-            }
-            case GRAY -> {
-                return Items.GRAY_BANNER;
-            }
-            case BLACK -> {
-                return Items.BLACK_BANNER;
-            }
-        }
-        return Items.PURPLE_BANNER;
-    }
 }
